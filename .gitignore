@@ -1,0 +1,7 @@
+/build/
+mx.scratch
+!.settings
+.DS_Store
+__pycache__/
+/tests/
+/scripts/check_host.sh
