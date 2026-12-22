@@ -16,10 +16,10 @@ The firmware configuration and wiring are the same on every host OS.
 | Python 3 | Stage sketches, pack/verify assets and transfer resources | Use Python 3.9 or newer |
 | pyserial | Transfer the resource image and list serial ports | 3.5 |
 | Git | Obtain and update the source | Any current release |
-| Node.js and a C++17 compiler | Optional host tests only | Node.js 18+; Clang/GCC with thread support |
 
-The ESP32 cross-compiler is installed with the Arduino core. A separate host
-C++ compiler and Node.js are not required to build or flash either firmware.
+The Arduino core includes the ESP32 cross-compiler.
+With uv installed, `uv sync --locked` sets up the Python 3.12 environment for
+serial transfers and flashing. The manual setup below also works with Python 3.9+.
 
 ### macOS
 
@@ -31,8 +31,7 @@ arduino-cli version
 python3 --version
 ```
 
-Git and optional host C++ tests use Apple's Command Line Tools, installed with
-`xcode-select --install` if needed. Node.js is optional (`brew install node`).
+To install Git with Apple's Command Line Tools, run `xcode-select --install`.
 Arduino CLI can also be installed from its official downloads below.
 
 ### Linux
@@ -55,10 +54,6 @@ open a new terminal if `PATH` changed. Check:
 arduino-cli version
 python3 --version
 ```
-
-For optional host tests, install a C++17 compiler (`build-essential` on
-Debian/Ubuntu) and Node.js 18 or newer. Other distributions use their own
-package names.
 
 ### Windows
 
@@ -86,7 +81,7 @@ or PowerShell execution-policy change is needed. An executable path containing
 spaces must be quoted and invoked with `&`, for example
 `& "C:/Tools/Arduino CLI/arduino-cli.exe" version`.
 
-WSL is an option for host tests, but the native PowerShell upload commands use
+The native PowerShell upload commands use
 Windows COM ports. WSL has its own Python/Arduino installations and USB access;
 a Windows `COM5` port is not automatically a Linux device inside WSL.
 
@@ -201,38 +196,6 @@ flashing. ESP32-S3 native USB normally uses the OS USB serial support; a carrier
 with a separate USB-UART bridge may require that bridge vendor's driver.
 Close Arduino Serial Monitor, CLI monitor and any terminal using the port
 before upload on every OS.
-
-## Optional host checks
-
-On macOS/Linux, with Python 3, a C++17 compiler and Node.js 18+ on `PATH`:
-
-```sh
-sh scripts/check_host.sh
-node tests/test_setup.mjs
-node tests/test_panel.mjs
-node tests/test_thermal.mjs
-```
-
-The shell script invokes `python3` and `${CXX:-c++}`. Set `CXX=clang++` or
-`CXX=g++` if the desired compiler has a different command name. On Windows,
-the same checks can run in an Ubuntu WSL shell with `python3`, `build-essential`
-and Node.js 18+ installed. Prefer a checkout cloned inside WSL so shell scripts
-retain LF line endings. If reusing a Windows checkout (for example,
-`C:/src/fanmaster` at `/mnt/c/src/fanmaster`), ensure `.sh` files have LF rather
-than CRLF line endings. This host-test route does not require USB forwarding.
-The `.sh` script is not a PowerShell
-script; native Windows firmware builds use Python and Arduino CLI as above.
-
-Host checks first verify both source trees can be staged with the same Config,
-removed sources do not survive in a reused staging directory, and missing source
-files fail rather than accepting an older staged sketch.
-
-Host checks cover input state/timing, shared climate snapshots, Wi-Fi/NVS
-failures, HTTP/resource streaming, uploader integrity/OLED status, and browser
-setup and thermal-widget logic with substitutes. They do not prove hardware or OS USB acceptance.
-Linux and Windows commands are documented for use but have not been run on
-those systems in this session. Recorded physical-board results are from macOS
-and are in [hardware validation](validation.md).
 
 ## Troubleshooting
 

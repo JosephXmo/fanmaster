@@ -125,7 +125,7 @@ See [installation and assets](resources.md).
 
 ## Validation
 
-`sh scripts/check_host.sh` includes power-gesture and controller/OLED tests for
+Local host checks covered power gestures and controller/OLED behavior for
 the configured shutdown threshold, interruption lockout, raw release, pre-held keys, boot-any-key,
 the configured wake chord in either order, consumed releases/repeats, timer rollover,
 boot-off GPIO/PWM state, nonblocking startup, idempotent requests, suspended PI,

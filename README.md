@@ -27,9 +27,9 @@ are in [Documentation workflow](docs/content/documentation.md).
 - [HTTP API](docs/content/api.md) · [Resident updater](docs/content/updater.md)
 - [Flash layout](docs/content/storage.md) · [Hardware validation](docs/content/validation.md)
 
-Edit hardware pins and timings in [src/fanmaster/Config.h](src/fanmaster/Config.h). Firmware staging/build and resource
-tools are in `scripts/`; host checks use `sh scripts/check_host.sh` and the three
-`tests/test_*.mjs` browser-logic suites. See the manual for prerequisites.
+Edit hardware pins and timings in [src/fanmaster/Config.h](src/fanmaster/Config.h). The
+`scripts/` directory contains the firmware and resource tools. Run `uv sync --locked`
+to install the pinned serial and flashing tools with Python 3.12.
 
 `docs/` and its generated site are separate from `web/`; they are not included
 in the W25Q64 image. Building documentation does not access the device.

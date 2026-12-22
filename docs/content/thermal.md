@@ -143,23 +143,6 @@ For firmware/API changes, rebuild and flash app0, and repack/upload the
 resident app1 uploader, which returns to app0 automatically; there is no main
 reflash step. See [installation and assets](resources.md).
 
-Run:
-
-```sh
-sh scripts/check_host.sh
-node tests/test_setup.mjs
-node tests/test_panel.mjs
-node tests/test_thermal.mjs
-```
-
-Host tests cover curve endpoints/interpolation/precision, invalid curves, fixed
-mode restoration, blocked controls, sensor failure/expiry/rollover, no automatic
-reentry, FMO1 migration, FMO2 persistence, disabled memory, HTTP validation,
-widget bounds and preview, unsaved edits, shared command locks, local-state
-polling and old-response rejection. Local browser verification uses a simulated
-HTTP service and does not establish ESP32 behavior. Target compilation and asset
-verification are recorded separately from physical-board acceptance.
-
 ### Hardware validation — 2026-10-15
 
 The final main image, including the gross TACH outlier guard, compiled for

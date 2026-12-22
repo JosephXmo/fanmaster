@@ -4,3 +4,7 @@ build/
 .venv/
 .venv-docs/
 .DS_Store
+
+# Local test suites and runner
+/tests/
+/scripts/check_host.sh

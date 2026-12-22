@@ -270,23 +270,6 @@ After checking /CS wiring, validate on the ESP32:
 6. Test flash absence and an interrupted upload; the recovery form must remain
    usable. Record loop gaps and heap while fetching dashboard assets.
 
-## Local verification
-
-On macOS/Linux, with the optional host-test tools installed:
-
-```sh
-sh scripts/check_host.sh
-node tests/test_setup.mjs
-```
-
-For prerequisites and the Windows/WSL host-test route, see
-[build environment](building.md#optional-host-checks). Host tests exercise the resource
-packer and serial handshake, Wi-Fi state and
-NVS failures, HTTP routing and streaming, recovery form, and interrupted uploader
-commits using in-memory peripheral substitutes. The JavaScript checks cover
-submission, stale responses, channel-change retries and terminal results.
-They do not establish successful SPI or Wi-Fi operation on the ESP32.
-
 ## Updating the temperature-control panel
 
 The three-point THERMAL widget adds `/assets/thermal.js` to the external image
